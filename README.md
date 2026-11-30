@@ -25,6 +25,11 @@ SFIDM Android অ্যাপের কম্পিউটার ভার্স�
 
 প্রতি সোমবার GitHub নিজে থেকে সবচেয়ে নতুন yt-dlp দিয়ে আবার বিল্ড করে — YouTube/Facebook কিছু বদলালে নতুন ZIP নামিয়ে নিলেই ঠিক হয়ে যাবে। চাইলে Actions → Run workflow দিয়ে যখন খুশি বিল্ড দিতে পারেন।
 
+## Setup দিয়ে ইনস্টল (সবচেয়ে সহজ)
+**Releases → SFIDM Desktop (latest build) → `SFIDM-Setup.exe`** নামিয়ে চালান → Next → Install।
+Desktop আর Start Menu-তে শর্টকাট হবে, Admin পাসওয়ার্ড লাগবে না। আনইনস্টল: Settings → Apps → SFIDM Desktop।
+নতুন ভার্সন এলে নতুন Setup চালালেই আগেরটার ওপর আপডেট হয়ে যাবে (ডাউনলোড তালিকা ও সেটিংস থেকে যাবে)।
+
 ## নিজের কম্পিউটারে চালাতে চাইলে (ঐচ্ছিক)
 ```
 pip install -r requirements.txt

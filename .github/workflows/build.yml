@@ -55,11 +55,30 @@ jobs:
         shell: pwsh
         run: Compress-Archive -Path dist/SFIDM -DestinationPath SFIDM-Desktop-Windows.zip
 
+      - name: Build Setup installer (SFIDM-Setup.exe)
+        shell: pwsh
+        run: |
+          $ver = (Select-String -Path sfidm/__init__.py -Pattern '__version__ = "(.+)"').Matches[0].Groups[1].Value
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "/DAppVersion=$ver" installer/SFIDM.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item "Output/SFIDM-Setup-$ver.exe" "SFIDM-Setup.exe"
+          Get-ChildItem Output
+
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
           name: SFIDM-Desktop-Windows
           path: dist/SFIDM
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: SFIDM-Setup
+          path: SFIDM-Setup.exe
 
       - name: Publish to Releases (easy download link)
         if: github.event_name != 'pull_request'
@@ -69,4 +88,6 @@ jobs:
           tag_name: latest
           name: SFIDM Desktop (latest build)
           prerelease: true
-          files: SFIDM-Desktop-Windows.zip
+          files: |
+            SFIDM-Setup.exe
+            SFIDM-Desktop-Windows.zip
